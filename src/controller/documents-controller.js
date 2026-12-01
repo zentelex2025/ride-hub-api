@@ -17,6 +17,20 @@ const documents_controller = {
       next(error);
     }
   },
+
+  getAllUsersDocuments: async (req, res, next) => {
+    try {
+      const users = await documentsService.getUsersWithDocuments();
+
+      res.status(200).json({
+        success: true,
+        message: "Users with documents fetched successfully",
+        data: users,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
 };
 
 export default documents_controller;

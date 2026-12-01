@@ -31,16 +31,14 @@ export default function createRouter() {
     "/booking",
     verifyTokenMiddleware,
     authorizationMiddleware(["super-admin", "admin", "user"])([
-      "create , update , delete , fetch",
+      "create",
+      "read",
+      "update",
+      "delete",
     ]),
     booking_routes,
   );
-  router.use(
-    "/documents",
-    verifyTokenMiddleware,
-    authorizationMiddleware(["super-admin", "user"])(["create"]),
-    document_routes,
-  );
+  router.use("/documents", verifyTokenMiddleware, document_routes);
   router.use(
     "/returned",
     verifyTokenMiddleware,

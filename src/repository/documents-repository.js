@@ -12,6 +12,15 @@ class DocumentsRepository {
   async findByUserId(id, session) {
     return await DocumentsModel.findOne({ user_id: id }).session(session);
   }
+
+  async findUsersWithDocuments() {
+    return await DocumentsModel.find({
+      is_deleted: false,
+    }).populate({
+      path: "user_id",
+      match: { is_deleted: false },
+    });
+  }
 }
 
 export default new DocumentsRepository();

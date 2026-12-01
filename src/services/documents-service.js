@@ -46,6 +46,15 @@ class DocumentsService {
       throw new AppError("Failed to create documents.", 500);
     }
   }
+
+  async getUsersWithDocuments() {
+    try {
+      return await this.documentsRepository.findUsersWithDocuments();
+    } catch (error) {
+      logger.error("catch documents-service getUsersWithDocuments", error);
+      throw new AppError("Failed to fetch users with documents", 500);
+    }
+  }
 }
 
 export default new DocumentsService(documentsRepository);

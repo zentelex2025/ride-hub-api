@@ -67,7 +67,7 @@ const documentsSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
-    isDeleted: {
+    is_deleted: {
       type: Boolean,
       default: false,
     },
