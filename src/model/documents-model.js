@@ -10,7 +10,7 @@ const documentsSchema = new mongoose.Schema(
     },
 
     aadhaar_card_image: {
-      type: [String],
+      type: String,
     },
 
     pan_card_image: {
@@ -63,6 +63,10 @@ const documentsSchema = new mongoose.Schema(
       default: "pending",
     },
 
+    is_user_verified: {
+      type: Boolean,
+      default: false,
+    },
     isDeleted: {
       type: Boolean,
       default: false,

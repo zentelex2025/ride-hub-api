@@ -21,6 +21,20 @@ const booking_controller = {
       next(error);
     }
   },
+  getUserBookings: async (req, res, next) => {
+    try {
+      const { id } = req.user;
+      const bookings = await bookingService.getBookingsByUserId(id);
+
+      res.status(200).send({
+        success: true,
+        message: "Bookings fetched successfully",
+        data: bookings,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
 };
 
 export default booking_controller;

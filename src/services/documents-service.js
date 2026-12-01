@@ -12,15 +12,12 @@ class DocumentsService {
     try {
       documents_info.user_id = id;
 
-      /* converting base64 to url for the aadhaar image */
-      if (documents_info.aadhaar_card_image?.length) {
-        if (documents_info.aadhaar_card_image.length > 2) {
-          throw new AppError("Maximum 2 Aadhaar images are allowed.", 400);
-        }
-
-        documents_info.aadhaar_card_image = await base64ToUrl(
+      if (documents_info.aadhaar_card_image) {
+        const [aadhaar_url] = await base64ToUrl([
           documents_info.aadhaar_card_image,
-        );
+        ]);
+
+        documents_info.aadhaar_card_image = aadhaar_url;
       }
 
       /* converting base64 to url for the pan image */

@@ -18,6 +18,19 @@ const user_controller = {
       next(error);
     }
   },
+  getUsersWithDocuments: async (req, res, next) => {
+    try {
+      const users = await userService.getUsersWithDocuments();
+
+      res.status(200).json({
+        success: true,
+        message: "Users with documents fetched successfully",
+        data: users,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
   loginUser: async (req, res, next) => {
     try {
       const user_data = req.body;

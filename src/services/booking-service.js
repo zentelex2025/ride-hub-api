@@ -108,6 +108,15 @@ class BookingService {
       await session.endSession();
     }
   }
+
+  async getBookingsByUserId(user_id) {
+    try {
+      return await this.bookingRepository.findBookingsByUserId(user_id);
+    } catch (error) {
+      logger.error("catch booking-service getBookingsByUserId", error);
+      throw new AppError("Failed to fetch bookings.", 500);
+    }
+  }
 }
 
 export default new BookingService(

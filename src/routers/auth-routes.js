@@ -42,6 +42,13 @@ router.patch(
   user_controller.forgotPassword,
 );
 
+router.get(
+  "/users/user-or-documents",
+  verifyTokenMiddleware,
+  authorizationMiddleware(["super-admin", "admin"])(["fetch"]),
+  user_controller.getUsersWithDocuments,
+);
+
 // Admin routes
 
 router.post(

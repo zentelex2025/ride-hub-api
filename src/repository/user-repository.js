@@ -1,4 +1,5 @@
 import UserModel from "../model/user-model.js";
+import DocumentsModel from "../model/documents-model.js";
 import logger from "../config/logger.js";
 
 class UserRepository {
@@ -35,6 +36,19 @@ class UserRepository {
 
       { returnDocument: "after" },
     );
+  }
+
+  async findUsersWithDocuments() {
+    return await UserModel.find({
+      role: "user",
+      is_deleted: false,
+    })
+      .populate({
+        path: "documents",
+        model: DocumentsModel,
+        match: { isDeleted: false },
+      })
+      .sort({ createdAt: -1 });
   }
 
   async findByIdAndRemoveOtp(id) {

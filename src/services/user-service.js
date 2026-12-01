@@ -26,6 +26,15 @@ class UserService {
     }
   }
 
+  async getUsersWithDocuments() {
+    try {
+      return await this.userRepository.findUsersWithDocuments();
+    } catch (error) {
+      logger.error("catch user-service getUsersWithDocuments", error);
+      throw new AppError("Failed to fetch users with documents", 500);
+    }
+  }
+
   async login(user_data) {
     try {
       const { email, password } = user_data;
