@@ -21,6 +21,15 @@ class DocumentsRepository {
       match: { is_deleted: false },
     });
   }
+
+  async updateById(documentId, user_documents) {
+    console.log(documentId, user_documents);
+    return await DocumentsModel.findOneAndUpdate(
+      { _id: documentId, is_deleted: false },
+      { $set: { ...user_documents } },
+      { new: true, runValidators: true },
+    );
+  }
 }
 
 export default new DocumentsRepository();

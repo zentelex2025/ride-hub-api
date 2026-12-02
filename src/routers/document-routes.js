@@ -18,5 +18,10 @@ router.get(
   authorizationMiddleware(["super-admin", "admin"])(["read", "update"]),
   documents_controller.getAllUsersDocuments,
 );
+router.patch(
+  "/:user_id",
+  authorizationMiddleware(["super-admin", "admin"])(["update"]),
+  documents_controller.updateUserDocuments,
+);
 
 export default router;
