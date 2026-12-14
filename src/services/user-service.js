@@ -1,13 +1,17 @@
 import logger from "../config/logger.js";
 import userRepository from "../repository/user-repository.js";
+import bookingRepository from "../repository/booking-repository.js";
+import returnedRepository from "../repository/returned-repository.js";
 import AppError from "../utils/error-class.js";
 import { compareHashedValue, generateHashValue } from "../utils/hashing.js";
 import sendEmail from "../utils/send-email.js";
 import crypto from "node:crypto";
 
 class UserService {
-  constructor(userRepository) {
+  constructor(userRepository, bookingRepository, returnedRepository) {
     this.userRepository = userRepository;
+    this.bookingRepository = bookingRepository;
+    this.returnedRepository = returnedRepository;
   }
 
   async create(user_data) {
@@ -149,6 +153,58 @@ class UserService {
       );
     }
   }
+
+  async userDetails() {
+    try {
+      const users = await this.userRepository.allUsers();
+      logger.info("user-service userDetails users", users);
+      const bookings = await this.bookingRepository.allBookings();
+      logger.info("user-service userDetails bookings", bookings);
+
+      const returned = await this.returnedRepository.allReturned();
+      logger.info("user-service userDetails returned", returned);
+
+      const usersById = new Map(
+        users.map((user) => [
+          user._id.toString(),
+          {
+            user: user.toObject(),
+            bookings: [],
+            returned: [],
+          },
+        ]),
+      );
+
+      for (const booking of bookings) {
+        const userDetails = usersById.get(booking.user_id.toString());
+        if (userDetails) {
+          userDetails.bookings.push(booking);
+        }
+      }
+
+      for (const returnedRecord of returned) {
+        const booking = returnedRecord.booking_id;
+        if (!booking) continue;
+
+        const userDetails = usersById.get(booking.user_id.toString());
+        if (userDetails) {
+          userDetails.returned.push(returnedRecord);
+        }
+      }
+
+      return Object.fromEntries(usersById);
+    } catch (error) {
+      logger.error("user-service userDetails", error);
+      throw new AppError(
+        error.message ?? "server failed to find user details",
+        500,
+      );
+    }
+  }
 }
 
-export default new UserService(userRepository);
+export default new UserService(
+  userRepository,
+  bookingRepository,
+  returnedRepository,
+);

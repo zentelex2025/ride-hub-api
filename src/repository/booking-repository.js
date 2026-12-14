@@ -19,6 +19,12 @@ class BookingRepository {
         path: "vehicle_id",
       });
   }
+
+  async allBookings() {
+    return await BookingModel.find({
+      is_deleted: false,
+    }).populate(["rental_plan_id", "vehicle_id"]);
+  }
 }
 
 export default new BookingRepository();

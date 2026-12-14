@@ -17,11 +17,13 @@ router.post(
   user_controller.createUser,
 );
 router.post("/users/login", user_controller.loginUser);
+
 router.post(
   "/users/email-verify",
   verifyTokenMiddleware,
   user_controller.userEmailVerification,
 );
+
 router.post(
   "/users/send-otp",
   verifyTokenMiddleware,
@@ -47,6 +49,13 @@ router.get(
   verifyTokenMiddleware,
   authorizationMiddleware(["super-admin", "admin"])(["fetch"]),
   user_controller.getUsersWithDocuments,
+);
+
+router.get(
+  "/users/details",
+  verifyTokenMiddleware,
+  authorizationMiddleware(["super-admin", "admin"])(["fetch"]),
+  user_controller.getAllUsersDetails,
 );
 
 // Admin routes

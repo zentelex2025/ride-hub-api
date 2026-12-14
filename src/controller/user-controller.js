@@ -207,6 +207,20 @@ const user_controller = {
     try {
     } catch (error) {}
   },
+
+  getAllUsersDetails: async (req, res, next) => {
+    try {
+      const user_details = await userService.userDetails();
+
+      res.status(200).json({
+        success: true,
+        message: "user details fetched successfully",
+        data: user_details,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
 };
 
 export default user_controller;

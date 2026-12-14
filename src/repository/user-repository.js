@@ -46,7 +46,7 @@ class UserRepository {
       .populate({
         path: "documents",
         model: DocumentsModel,
-        match: { isDeleted: false },
+        match: { is_deleted: false },
       })
       .sort({ createdAt: -1 });
   }
@@ -62,9 +62,13 @@ class UserRepository {
   }
 
   async forgettingPassword(id, hashed_password) {
-    await UserModel.findByIdAndUpdate(id, {
+    return await UserModel.findByIdAndUpdate(id, {
       $set: { password: hashed_password },
     });
+  }
+
+  async allUsers() {
+    return await UserModel.find({ is_deleted: false });
   }
 }
 

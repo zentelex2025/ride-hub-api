@@ -57,6 +57,22 @@ class DocumentsService {
   }
   async updateUserDocument(user_id, user_documents) {
     try {
+      const user_data = await this.documentsRepository.findById(user_id);
+
+      if (!user_data) {
+        throw new AppError("Wrong user_id", 500);
+      }
+
+      const statuses = [
+        user_documents.aadhaar_status ?? user_data.aadhaar_status,
+        user_documents.pan_status ?? user_data.pan_status,
+        user_documents.license_status ?? user_data.license_status,
+      ];
+
+      user_documents.is_user_verified = statuses.every(
+        (status) => status === "approved",
+      );
+
       return await this.documentsRepository.updateById(user_id, user_documents);
     } catch (error) {
       logger.error("catch documents-service getUsersWithDocuments", error);

@@ -39,6 +39,7 @@ export default function createRouter() {
     booking_routes,
   );
   router.use("/documents", verifyTokenMiddleware, document_routes);
+
   router.use(
     "/returned",
     verifyTokenMiddleware,
