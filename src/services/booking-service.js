@@ -117,6 +117,28 @@ class BookingService {
       throw new AppError("Failed to fetch bookings.", 500);
     }
   }
+
+  async getAllBookings() {
+    try {
+      return await this.bookingRepository.findAllBookingsWithDetails();
+    } catch (error) {
+      logger.error("catch booking-service getAllBookings", error);
+      throw new AppError("Failed to fetch bookings.", 500);
+    }
+  }
+
+  async updateBooking(_id, body) {
+    try {
+      await this.bookingRepository.updateBooking(_id, body);
+      const { booking_status } = body;
+
+      const status = booking_status === "confirm" ? "booked" : "active";
+      await this.vehicleRepository.updateVehicle(_id, "");
+    } catch (error) {
+      logger.error("catch booking-service updateBooking", error);
+      throw new AppError("Failed to update booking.", 500);
+    }
+  }
 }
 
 export default new BookingService(
