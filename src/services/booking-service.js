@@ -129,11 +129,16 @@ class BookingService {
 
   async updateBooking(_id, body) {
     try {
+      // we need to update the booking status , and the vehicle status too .
       await this.bookingRepository.updateBooking(_id, body);
-      const { booking_status } = body;
+      const { booking_status, vehicle_id } = body;
 
-      const status = booking_status === "confirm" ? "booked" : "active";
-      await this.vehicleRepository.updateVehicle(_id, "");
+      const status = booking_status === "confirm" ? "booked" : "available";
+      await this.vehicleRepository.update(vehicle_id, {
+        vehicle_status: status,
+      });
+
+      return;
     } catch (error) {
       logger.error("catch booking-service updateBooking", error);
       throw new AppError("Failed to update booking.", 500);
