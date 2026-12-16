@@ -55,6 +55,16 @@ class DocumentsService {
       throw new AppError("Failed to fetch users with documents", 500);
     }
   }
+
+  async getUserDocumentsById(_id) {
+    try {
+      return await this.documentsRepository.findDocumentByUserId(_id);
+    } catch (error) {
+      logger.error("catch documents-service getUserDocumentsById", error);
+      throw new AppError("Failed to fetch user documents", 500);
+    }
+  }
+
   async updateUserDocument(user_id, user_documents) {
     try {
       const user_data = await this.documentsRepository.findById(user_id);

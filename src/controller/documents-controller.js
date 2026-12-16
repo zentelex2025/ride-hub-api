@@ -31,6 +31,20 @@ const documents_controller = {
       next(error);
     }
   },
+  getMyDocuments: async (req, res, next) => {
+    try {
+      const { _id } = req.params;
+      const data = await documentsService.getUserDocumentsById(_id);
+
+      res.status(200).json({
+        success: true,
+        message: "User documents fetched successfully",
+        data: data,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
 
   updateUserDocuments: async (req, res, next) => {
     try {

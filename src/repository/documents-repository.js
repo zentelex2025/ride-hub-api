@@ -5,12 +5,22 @@ class DocumentsRepository {
     return await DocumentsModel.create({ ...documents_info });
   }
 
-  async findById(id) {
-    return await DocumentsModel.findById(id);
+  async findById(_id) {
+    return await DocumentsModel.findById(_id);
   }
 
-  async findByUserId(id, session) {
-    return await DocumentsModel.findOne({ user_id: id }).session(session);
+  async findDocumentByUserId(user_id, session) {
+    const query = DocumentsModel.findOne({ user_id, is_deleted: false });
+
+    if (session) {
+      query.session(session);
+    }
+
+    return await query;
+  }
+
+  async findByUserId(user_id, session) {
+    return await this.findDocumentByUserId(user_id, session);
   }
 
   async findUsersWithDocuments() {

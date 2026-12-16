@@ -18,9 +18,14 @@ router.get(
   authorizationMiddleware(["super-admin", "admin"])(["read", "update"]),
   documents_controller.getAllUsersDocuments,
 );
+router.get(
+  "/:_id",
+  authorizationMiddleware(["super-admin", "user"])(["read"]),
+  documents_controller.getMyDocuments,
+);
 router.patch(
   "/:user_id",
-  authorizationMiddleware(["super-admin", "admin"])(["update"]),
+  authorizationMiddleware(["super-admin", "admin", "user"])(["update"]),
   documents_controller.updateUserDocuments,
 );
 
