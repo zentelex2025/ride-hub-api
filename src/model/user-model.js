@@ -84,10 +84,16 @@ const user_model = new mongoose.Schema(
       },
       maxlength: 50,
     },
+
     documents: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Documents",
       default: null,
+    },
+
+    flag: {
+      type: Number,
+      default: 0,
     },
 
     managed_by: {
