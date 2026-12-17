@@ -83,6 +83,18 @@ class DocumentsService {
         (status) => status === "approved",
       );
 
+      if (user_documents.aadhaar_status === "approved") {
+        user_documents.aadhaar_rejection_reason = null;
+      }
+
+      if (user_documents.pan_status === "approved") {
+        user_documents.pan_rejection_reason = null;
+      }
+
+      if (user_documents.license_status === "approved") {
+        user_documents.license_rejection_reason = null;
+      }
+
       return await this.documentsRepository.updateById(user_id, user_documents);
     } catch (error) {
       logger.error("catch documents-service getUsersWithDocuments", error);

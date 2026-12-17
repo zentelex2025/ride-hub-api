@@ -133,10 +133,12 @@ class BookingService {
       await this.bookingRepository.updateBooking(_id, body);
       const { booking_status, vehicle_id } = body;
 
-      const status = booking_status === "confirm" ? "booked" : "available";
-      await this.vehicleRepository.update(vehicle_id, {
-        vehicle_status: status,
-      });
+      if (booking_status !== undefined && vehicle_id !== undefined) {
+        const status = booking_status === "confirm" ? "booked" : "available";
+        await this.vehicleRepository.update(vehicle_id, {
+          vehicle_status: status,
+        });
+      }
 
       return;
     } catch (error) {

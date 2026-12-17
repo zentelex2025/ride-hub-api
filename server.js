@@ -26,7 +26,7 @@ app.use(
 );
 
 app.use(helmet());
-app.use(rate_limiter);
+// app.use(rate_limiter);
 app.use(
   express.json({
     limit: "50mb",
