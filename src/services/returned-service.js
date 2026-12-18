@@ -24,11 +24,10 @@ class ReturnedService {
           session,
         );
 
-        const { vehicle_id } = is_booking;
-
         if (!is_booking || is_booking.is_deleted) {
           throw new AppError("Booking id is not found", 404);
         }
+        const { vehicle_id } = is_booking;
 
         returned_info.created_by = id;
 
@@ -39,6 +38,9 @@ class ReturnedService {
 
         const updated_vehicle = { vehicle_status: "available" };
         await this.vehicleRepository.update(vehicle_id, updated_vehicle);
+        await this.bookingRepository.updateBooking(returned_info.booking_id, {
+          booking_status: "settled",
+        });
       });
 
       return returned_vehicle;
@@ -55,6 +57,20 @@ class ReturnedService {
       );
     } finally {
       await session.endSession();
+    }
+  }
+
+  async getReturnedById(booking_id) {
+    try {
+      const booking_details =
+        await this.bookingRepository.findBookingById(booking_id);
+
+      return booking_details;
+    } catch (error) {
+      throw new AppError(
+        error.message ?? "Server failed to return the settlement information",
+        500,
+      );
     }
   }
 }
