@@ -25,7 +25,7 @@ class UserService {
 
       return await this.userRepository.createNewUser(user_information);
     } catch (error) {
-      logger.error(`catch user-service.js login`, error);
+      logger.error(` catch user-service.js login`, error);
       throw new AppError("User service failed", 500);
     }
   }
@@ -34,7 +34,7 @@ class UserService {
     try {
       return await this.userRepository.findUsersWithDocuments();
     } catch (error) {
-      logger.error("catch user-service getUsersWithDocuments", error);
+      logger.error(" catch user-service getUsersWithDocuments", error);
       throw new AppError("Failed to fetch users with documents", 500);
     }
   }
@@ -66,7 +66,10 @@ class UserService {
       user_info.refresh_token = refresh_token;
       return await this.userRepository.refreshToken(user_info);
     } catch (error) {
-      logger.error("refresh token is unable to store in data base", error);
+      logger.error(
+        "catch refresh token is unable to store in data base",
+        error,
+      );
       throw new AppError("refresh token failed to save in db", 500);
     }
   }
@@ -80,7 +83,7 @@ class UserService {
 
       return true;
     } catch (error) {
-      logger.error("catch user-service.js verifyEmail", error);
+      logger.error(" catch user-service.js verifyEmail", error);
       throw new AppError(error.message ?? "user service failed", 500);
     }
   }
@@ -96,7 +99,7 @@ class UserService {
 
       return await this.userRepository.updateUserEmailOtp(id, hashed_otp);
     } catch (error) {
-      logger.error("catch user-service.js sendOtp", error);
+      logger.error(" catch user-service.js sendOtp", error);
       throw new AppError(error.message ?? "failed to send otp", 500);
     }
   }
@@ -129,7 +132,7 @@ class UserService {
       await this.userRepository.findByIdAndRemoveOtp(id);
       return otp_status;
     } catch (error) {
-      logger.error("user-service failed", error);
+      logger.error("catch user-service failed", error);
       throw new AppError(error.message ?? "server failed to verify otp", 500);
     }
   }
@@ -194,7 +197,19 @@ class UserService {
 
       return Object.fromEntries(usersById);
     } catch (error) {
-      logger.error("user-service userDetails", error);
+      logger.error("catch user-service userDetails", error);
+      throw new AppError(
+        error.message ?? "server failed to find user details",
+        500,
+      );
+    }
+  }
+
+  async getUserById(id) {
+    try {
+      return await this.userRepository.getUser(id);
+    } catch (error) {
+      logger.error("catch user-service getUserById", error);
       throw new AppError(
         error.message ?? "server failed to find user details",
         500,

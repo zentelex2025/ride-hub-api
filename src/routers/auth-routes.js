@@ -57,6 +57,12 @@ router.get(
   authorizationMiddleware(["super-admin", "admin"])(["fetch"]),
   user_controller.getAllUsersDetails,
 );
+router.get(
+  "/user/details",
+  verifyTokenMiddleware,
+  authorizationMiddleware(["super-admin", "user"])(["fetch"]),
+  user_controller.getUserDetails,
+);
 
 // Admin routes
 

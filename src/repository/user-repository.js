@@ -70,6 +70,10 @@ class UserRepository {
   async allUsers() {
     return await UserModel.find({ is_deleted: false });
   }
+
+  async getUser(id) {
+    return await UserModel.findById({ _id: id });
+  }
 }
 
 export default new UserRepository();
