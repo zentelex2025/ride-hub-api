@@ -40,6 +40,10 @@ class DocumentsRepository {
       { new: true, runValidators: true },
     );
   }
+
+  async updateUserDocuments(user_id, user_documents) {
+    // Implement user document persistence here.
+  }
 }
 
 export default new DocumentsRepository();

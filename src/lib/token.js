@@ -4,7 +4,7 @@ const generateToken = {
   accessToken: (user) => {
     return jwt.sign(
       {
-        id: user._id,
+        id: user._id ?? user.id,
         name: user.name,
         email: user.email,
         role: user.role,
@@ -18,7 +18,7 @@ const generateToken = {
   refreshToken: (user) => {
     return jwt.sign(
       {
-        id: user._id,
+        id: user._id ?? user.id,
         name: user.name,
         email: user.email,
         role: user.role,

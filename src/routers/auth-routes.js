@@ -9,6 +9,7 @@ import verifyUserIsOtpVerified from "../middleware/user-otp-verified.js";
 import admin_controller from "../controller/admin-controller.js";
 import authorizationMiddleware from "../middleware/authorization-middleware.js";
 import super_admin_controller from "../controller/super-admin-controller.js";
+import refresh_token_controller from "../controller/refresh-token-controller.js";
 const router = express();
 
 router.post(
@@ -57,12 +58,15 @@ router.get(
   authorizationMiddleware(["super-admin", "admin"])(["fetch"]),
   user_controller.getAllUsersDetails,
 );
+
 router.get(
   "/user/details",
   verifyTokenMiddleware,
   authorizationMiddleware(["super-admin", "user"])(["fetch"]),
   user_controller.getUserDetails,
 );
+
+router.post("/refresh-token", refresh_token_controller.refreshToken);
 
 // Admin routes
 

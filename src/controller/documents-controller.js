@@ -46,7 +46,7 @@ const documents_controller = {
     }
   },
 
-  updateUserDocuments: async (req, res, next) => {
+  updateUserDocumentsStatus: async (req, res, next) => {
     try {
       const { user_id } = req.params;
       await documentsService.updateUserDocument(user_id, req.body);
@@ -55,6 +55,26 @@ const documents_controller = {
         success: true,
         message: "User documents updated successfully.",
         data: null,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+
+  updateUserDocuments: async (req, res, next) => {
+    try {
+      const { document_id } = req.params;
+      const body = req.body;
+
+      const data = await documentsService.updateUserDocuments(
+        document_id,
+        body,
+      );
+
+      res.status(200).json({
+        success: true,
+        message: "User documents updated successfully",
+        data: data,
       });
     } catch (error) {
       next(error);

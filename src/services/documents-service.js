@@ -70,7 +70,7 @@ class DocumentsService {
       const user_data = await this.documentsRepository.findById(user_id);
 
       if (!user_data) {
-        throw new AppError("Wrong user_id", 500);
+        throw new AppError("document not found for this user id", 500);
       }
 
       const statuses = [
@@ -99,6 +99,30 @@ class DocumentsService {
     } catch (error) {
       logger.error("catch documents-service getUsersWithDocuments", error);
       throw new AppError("Failed to fetch users with documents", 500);
+    }
+  }
+
+  async updateUserDocuments(document_id, user_documents) {
+    // Implement user document updates here.
+    try {
+      const document = await this.documentsRepository.findById(document_id);
+
+      if (!document) {
+        throw new AppError("document not found for this user id", 500);
+      }
+
+      for (const [key, value] of Object.entries(user_documents)) {
+        const [image_url] = await base64ToUrl([value]);
+        user_documents[key] = image_url;
+      }
+
+      return await this.documentsRepository.updateById(
+        document._id,
+        user_documents,
+      );
+    } catch (error) {
+      logger.error("catch documents-service updateUserDocuments", error);
+      throw new AppError("Failed to update user document", 500);
     }
   }
 }

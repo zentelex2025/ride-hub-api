@@ -20,7 +20,7 @@ dns.setServers(["1.1.1.1", "8.8.8.8"]);
 
 app.use(
   cors({
-    origin: process.env.CLIENT_ORIGIN,
+    origin: process.env.CLIENT_ORIGIN.split(","),
     credentials: true,
   }),
 );

@@ -20,7 +20,7 @@ export default function verifyTokenMiddleware(req, res, next) {
       );
     }
     if (error.message === "jwt expired") {
-      return next(new AppError("jwt token is expired ", 401));
+      return next(new AppError("jwt token is expired", 401));
     }
     next(error);
   }

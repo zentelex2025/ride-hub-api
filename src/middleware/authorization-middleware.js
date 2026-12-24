@@ -10,6 +10,8 @@ const authorizationMiddleware =
         `authorization-middleware required_role : ${required_role} required_permission : ${required_permission}`,
         req.user,
       );
+      console.log("REQUEST URL:", req.originalUrl);
+      console.log("REQUEST METHOD:", req.method);
 
       const { role } = req.user;
       if (!required_role.includes(role) || !required_permission) {
