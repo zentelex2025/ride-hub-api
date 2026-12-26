@@ -10,6 +10,11 @@ class UserRepository {
   async findByOne(email) {
     return await UserModel.findOne({ email });
   }
+  async findByIdAndLogout(id) {
+    return await UserModel.findByIdAndUpdate(id, {
+      $set: { refresh_token: null },
+    });
+  }
   async findById(id, session) {
     return await UserModel.findById({ _id: id }).session(session);
   }

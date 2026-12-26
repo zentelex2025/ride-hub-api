@@ -60,6 +60,14 @@ class UserService {
       throw new AppError("User service failed", 500);
     }
   }
+  async logout(id) {
+    try {
+      return await this.userRepository.findByIdAndLogout(id);
+    } catch (error) {
+      logger.error(`catch user-service.js logout`, error);
+      throw new AppError("User service failed", 500);
+    }
+  }
 
   async saveRefreshToken(user_info, refresh_token) {
     try {

@@ -19,6 +19,10 @@ const vehicleSchema = new mongoose.Schema(
       required: true,
       min: 1,
     },
+    engine_capacity: {
+      type: String,
+      required: true,
+    },
 
     purchase_date_of_vehicle: {
       type: Date,

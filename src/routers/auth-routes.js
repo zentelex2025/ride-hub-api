@@ -18,6 +18,7 @@ router.post(
   user_controller.createUser,
 );
 router.post("/users/login", user_controller.loginUser);
+router.post("/users/logout", verifyTokenMiddleware, user_controller.logoutUser);
 
 router.post(
   "/users/email-verify",

@@ -65,6 +65,29 @@ const user_controller = {
       next(error);
     }
   },
+
+  logoutUser: async (req, res, next) => {
+    try {
+      const { id } = req.user;
+      await userService.logout(id);
+
+      const cookie_options = {
+        httpOnly: process.env.NODE_ENV === "production",
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
+        path: "/",
+      };
+
+      res
+        .clearCookie("refresh-token", cookie_options)
+        .clearCookie("access-token", cookie_options)
+        .status(200)
+        .json({ success: true, message: "User is logged-out successfully" });
+    } catch (error) {
+      next(error);
+    }
+  },
+
   userEmailVerification: async (req, res, next) => {
     try {
       const { email } = req.body;
