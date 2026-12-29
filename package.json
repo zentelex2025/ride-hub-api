@@ -17,6 +17,7 @@
     "nodemailer": "^10.1.0",
     "nodemon": "^1.19.4",
     "process": "^0.11.10",
+    "prom-client": "^15.1.3",
     "winston": "^3.19.0",
     "winston-daily-rotate-file": "^5.0.0"
   },
@@ -33,6 +34,7 @@
     "express-validator@7.3.2": true,
     "express-rate-limit@8.7.1": true,
     "nodemailer@10.1.0": true,
-    "cloudinary@2.11.0": true
+    "cloudinary@2.11.0": true,
+    "prom-client@15.1.3": true
   }
 }

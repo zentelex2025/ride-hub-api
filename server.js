@@ -10,6 +10,9 @@ import createRouter from "./src/router.js";
 import cookieParser from "cookie-parser";
 import rate_limiter from "./src/lib/rate-limiter.js";
 import helmet from "helmet";
+import metrics_middleware, {
+  metrics_handler,
+} from "./src/middleware/metrics-middleware.js";
 
 const app = express();
 const server = http.createServer(app);
@@ -34,6 +37,10 @@ app.use(
 );
 
 app.use(cookieParser());
+
+app.use(metrics_middleware);
+app.get("/metrics", metrics_handler);
+
 app.use("/api", createRouter());
 app.use(errorHandler);
 
